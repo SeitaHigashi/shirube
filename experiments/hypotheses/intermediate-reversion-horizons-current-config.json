@@ -1,0 +1,26 @@
+{
+  "name": "intermediate-reversion-horizons-current-config",
+  "kind": "parameter",
+  "rationale": "Signal-side cost lever (2026-11-25 lead #2: fewer gate passes from a smoother composite rather than sizing changes). This re-runs the intermediate-reversion-horizons dose (rsi 60 / bollinger 90) on the current dev config. That means MACD 52/104/18 after PR #34, 60s cadence and no signal block; the 2026-09-28 run used MACD 12/26/9. Longer reversion windows give a smoother %B/RSI, so the composite crosses the 0.10 gate less often. The 2026-09-25 rsi 90 / bb 120 dose cut 500k trades 833 -> 365 but collapsed 50k to one trade, so this sits between that dose and the baseline.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 60,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 90,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

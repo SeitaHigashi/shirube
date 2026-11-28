@@ -1,0 +1,26 @@
+{
+  "name": "mild-reversion-horizons-current-config",
+  "kind": "parameter",
+  "rationale": "Smaller dose of the same signal-side smoothing (rsi 50 / bollinger 75, about +20-25% on the baseline's 42/60). Every cost-reduction variant in the last two runs cleared Sharpe and drawdown but failed MIN_TRADE_COUNT_RATIO at 50k (13/134 and 3/134). This dose is chosen to keep more than half of the 50k baseline's 134 trades while still smoothing the composite. It is also a nearby-value probe below intermediate-reversion-horizons-current-config.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 50,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 75,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

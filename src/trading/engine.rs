@@ -213,6 +213,10 @@ impl TradingEngine {
     ///              (>0 → 1.0, <0 → 0.0, ==0 → 0.5) when `bb_middle` is `None`
     ///              or non-positive, so the sub-signal is never dropped.
     /// - BB %B:     (1.0 - pct_b/100) clamped — near lower band → bullish
+    /// - RSI and %B are then passed through a symmetric dead zone of half-width
+    ///   `REVERSION_DEADZONE` = 0.20 (hypothesis `reversion-extreme-deadzone-020`):
+    ///   `0.5 + sign(s-0.5) * 0.5 * max(0, |s-0.5| - 0.2) / 0.3`, so readings in
+    ///   30..70 are neutral and only extremes move the composite.
     ///
     /// NOTE: The SMA/EMA/MACD sub-signals were originally hard step functions
     /// (`close > sma → 1.0` etc.). They are damped continuous ramps instead so
@@ -222,7 +226,7 @@ impl TradingEngine {
     /// half a percent of separation the mapping is identical to the old step
     /// function, so only genuinely marginal crossings are damped. RSI's
     /// sub-signal and Bollinger %B's sub-signal are already continuous and are
-    /// intentionally left unchanged.
+    /// not damped this way (they get the reversion dead zone instead).
     ///
     /// # Sub-signal family weighting
     ///
@@ -295,14 +299,45 @@ impl TradingEngine {
         /// rather than dropped so they still break ties, at quarter influence.
         const TREND_SUBSIGNAL_WEIGHT: f64 = 0.25;
 
+        /// Half-width of the symmetric dead zone applied to the mean-reverting
+        /// sub-signals (RSI, Bollinger %B) around their neutral value 0.5.
+        ///
+        /// NOTE: hypothesis `reversion-extreme-deadzone-020`. De Nicola (2021,
+        /// "On the Intraday Behavior of Bitcoin") reports that larger intraday
+        /// BTC moves revert more strongly. With D = 0.20 an RSI or %B in
+        /// 30..70 contributes an exactly neutral 0.5, so ordinary wiggles no
+        /// longer push the composite across the allocation gate; only
+        /// extremes act. 0.20 is a round number, not a fitted value.
+        const REVERSION_DEADZONE: f64 = 0.20;
+
+        /// Symmetric dead-zone map for a mean-reverting sub-signal `s ∈ [0, 1]`.
+        ///
+        /// # Formula
+        ///   s' = 0.5 + sign(s - 0.5) * 0.5 * max(0, |s - 0.5| - D) / (0.5 - D)
+        /// with D = `REVERSION_DEADZONE`. Range: s' ∈ [0.0, 1.0].
+        /// - s ∈ [0.5 - D, 0.5 + D] → exactly 0.5 (neutral)
+        /// - s = 0.0 → 0.0 and s = 1.0 → 1.0 (endpoints preserved)
+        /// - continuous and monotone non-decreasing in between (linear ramps)
+        ///
+        /// NOTE: the hypothesis text writes the ramp without the `0.5` factor,
+        /// but also requires that s = 0 / 1 stay 0 / 1 and that the map be
+        /// continuous; that only holds with the 0.5 half-range factor, so the
+        /// invariant-preserving form is implemented.
+        fn reversion_deadzone(s: f64) -> f64 {
+            let dev = s - 0.5;
+            let excess = (dev.abs() - REVERSION_DEADZONE).max(0.0);
+            (0.5 + dev.signum() * 0.5 * excess / (0.5 - REVERSION_DEADZONE)).clamp(0.0, 1.0)
+        }
+
         // (sub-signal value ∈ [0.0, 1.0], family weight) pairs. Combined below
         // as a weighted mean over whichever sub-signals this point supplied.
         let mut sub_signals: Vec<(f64, f64)> = Vec::new();
 
         // RSI: oversold (low RSI) → bullish (1.0), overbought (high RSI) → bearish (0.0)
-        // NOTE: already continuous — intentionally left unchanged.
+        // Passed through the reversion dead zone: RSI 30..70 → neutral 0.5.
         if let Some(rsi) = raw.rsi {
-            sub_signals.push((1.0 - (rsi / 100.0).clamp(0.0, 1.0), REVERSION_SUBSIGNAL_WEIGHT));
+            let s = 1.0 - (rsi / 100.0).clamp(0.0, 1.0);
+            sub_signals.push((reversion_deadzone(s), REVERSION_SUBSIGNAL_WEIGHT));
         }
 
         // SMA cross (damped): price above SMA → bullish, below → bearish, with
@@ -349,7 +384,9 @@ impl TradingEngine {
             } else {
                 50.0 // flat bands → neutral
             };
-            sub_signals.push((1.0 - (pct_b / 100.0).clamp(0.0, 1.0), REVERSION_SUBSIGNAL_WEIGHT));
+            // Passed through the reversion dead zone: %B 30..70 → neutral 0.5.
+            let s = 1.0 - (pct_b / 100.0).clamp(0.0, 1.0);
+            sub_signals.push((reversion_deadzone(s), REVERSION_SUBSIGNAL_WEIGHT));
         }
 
         // Warmup: no indicator data available yet
@@ -1029,13 +1066,14 @@ mod tests {
             bb_upper: None, bb_middle: None, bb_lower: None,
         };
         let result = TradingEngine::compute_btc_target(&raw, &[], &make_cfg());
-        // RSI sub_signal=0.8 (mean-reverting, weight 1.0). SMA-cross:
+        // RSI raw sub_signal=0.8 → dead zone (D=0.2): 0.5 + 0.5*(0.3-0.2)/0.3
+        // = 0.6667 (mean-reverting, weight 1.0). SMA-cross:
         // (10100-10000)/10000 = +1.0% relative, past the 0.5% saturation band
         // → sub_signal=1.0 (trend-following, weight 0.25).
-        // → ta_normalized = (0.8*1.0 + 1.0*0.25) / 1.25 = 0.84.
-        // No news → sentiment_normalized=0.5. combined = 0.84*0.7 + 0.5*0.3 = 0.738.
+        // → ta_normalized = (2/3*1.0 + 1.0*0.25) / 1.25 = 0.7333.
+        // No news → sentiment_normalized=0.5. combined = 0.7333*0.7 + 0.5*0.3 = 0.6633.
         let val = result.unwrap();
-        let expected = (0.8 * 1.0 + 1.0 * 0.25) / 1.25 * 0.7 + 0.5 * 0.3;
+        let expected = (2.0 / 3.0 * 1.0 + 1.0 * 0.25) / 1.25 * 0.7 + 0.5 * 0.3;
         assert!((val - expected).abs() < 1e-9, "expected ~{}, got {}", expected, val);
         assert!(val > 0.5);
     }
@@ -1052,12 +1090,13 @@ mod tests {
             bb_upper: None, bb_middle: None, bb_lower: None,
         };
         let result = TradingEngine::compute_btc_target(&raw, &[], &make_cfg());
-        // RSI sub_signal=0.2 (weight 1.0). SMA-cross: (9900-10000)/10000 = -1.0%
+        // RSI raw sub_signal=0.2 → dead zone (D=0.2): 0.5 - 0.5*(0.3-0.2)/0.3
+        // = 0.3333 (weight 1.0). SMA-cross: (9900-10000)/10000 = -1.0%
         // relative, past the 0.5% saturation band → sub_signal=0.0 (weight 0.25).
-        // → ta_normalized = (0.2*1.0 + 0.0*0.25) / 1.25 = 0.16.
-        // No news → sentiment_normalized=0.5. combined = 0.16*0.7 + 0.5*0.3 = 0.262.
+        // → ta_normalized = (1/3*1.0 + 0.0*0.25) / 1.25 = 0.2667.
+        // No news → sentiment_normalized=0.5. combined = 0.2667*0.7 + 0.5*0.3 = 0.3367.
         let val = result.unwrap();
-        let expected = (0.2 * 1.0 + 0.0 * 0.25) / 1.25 * 0.7 + 0.5 * 0.3;
+        let expected = (1.0 / 3.0 * 1.0 + 0.0 * 0.25) / 1.25 * 0.7 + 0.5 * 0.3;
         assert!((val - expected).abs() < 1e-9, "expected ~{}, got {}", expected, val);
         assert!(val < 0.5);
     }
@@ -1140,16 +1179,68 @@ mod tests {
             bb_lower: Some(9_900.0),
         };
         let val = TradingEngine::compute_btc_target(&raw, &[], &make_cfg()).unwrap();
-        // ta_normalized = (0.1*1.0 + 0.0*1.0 + 1.0*0.25 * 3) / (1.0 + 1.0 + 0.75)
-        //               = 0.85 / 2.75 = 0.309090...
-        // combined = 0.309090*0.7 + 0.5*0.3 = 0.366363...
-        let expected = (0.1 + 0.0 + 3.0 * 0.25) / 2.75 * 0.7 + 0.5 * 0.3;
+        // Dead zone (D=0.2): RSI raw 0.1 → 0.5 - 0.5*(0.4-0.2)/0.3 = 0.1667;
+        // %B raw 0.0 → 0.0 (endpoint preserved).
+        // ta_normalized = (1/6*1.0 + 0.0*1.0 + 1.0*0.25 * 3) / (1.0 + 1.0 + 0.75)
+        //               = 0.916667 / 2.75 = 0.333333...
+        // combined = 0.333333*0.7 + 0.5*0.3 = 0.383333...
+        let expected = (1.0 / 6.0 + 0.0 + 3.0 * 0.25) / 2.75 * 0.7 + 0.5 * 0.3;
         assert!((val - expected).abs() < 1e-9, "expected ~{}, got {}", expected, val);
         assert!(
             val < 0.5,
             "mean-reverting family must dominate: expected a bearish composite, got {}",
             val
         );
+    }
+
+    #[test]
+    fn compute_btc_target_reversion_deadzone_mapping() {
+        // RSI-only points isolate the dead-zone map: with a single sub-signal
+        // ta_normalized equals the mapped RSI sub-signal s', and with no news
+        // combined = s' * 0.7 + 0.5 * 0.3, so s' = (combined - 0.15) / 0.7.
+        let rsi_point = |rsi: f64| IndicatorPoint {
+            time: chrono::Utc::now(),
+            close: None,
+            sma: None, ema: None, rsi: Some(rsi),
+            macd_line: None, signal_line: None, histogram: None,
+            bb_upper: None, bb_middle: None, bb_lower: None,
+        };
+        let mapped = |rsi: f64| {
+            let c = TradingEngine::compute_btc_target(&rsi_point(rsi), &[], &make_cfg()).unwrap();
+            (c - 0.5 * 0.3) / 0.7
+        };
+        // Inside the dead zone (RSI 30..70 → raw s 0.3..0.7) → exactly neutral.
+        for rsi in [30.0, 40.0, 50.0, 60.0, 70.0] {
+            assert!((mapped(rsi) - 0.5).abs() < 1e-9, "RSI {} should be neutral", rsi);
+        }
+        // Endpoints preserved: RSI 0 → s=1 → 1.0, RSI 100 → s=0 → 0.0.
+        assert!((mapped(0.0) - 1.0).abs() < 1e-9);
+        assert!(mapped(100.0).abs() < 1e-9);
+        // RSI 15 → s=0.85 → 0.5 + 0.5*(0.35-0.2)/0.3 = 0.75; RSI 85 mirrors to 0.25.
+        assert!((mapped(15.0) - 0.75).abs() < 1e-9);
+        assert!((mapped(85.0) - 0.25).abs() < 1e-9);
+        // Monotone (non-increasing in RSI) and continuous at the zone edges.
+        let mut prev = f64::INFINITY;
+        for i in 0..=1000 {
+            let v = mapped(i as f64 / 10.0);
+            assert!(v <= prev + 1e-12, "map must be monotone at RSI {}", i as f64 / 10.0);
+            prev = v;
+        }
+        assert!((mapped(29.999) - 0.5).abs() < 1e-4);
+        assert!((mapped(70.001) - 0.5).abs() < 1e-4);
+
+        // Bollinger %B goes through the same map: close at 80% of the band
+        // (raw s = 0.2) → 0.5 - 0.5*(0.3-0.2)/0.3 = 1/3.
+        let bb = IndicatorPoint {
+            time: chrono::Utc::now(),
+            // %B = (10060 - 9900) / 200 * 100 = 80
+            close: Some(10_060.0),
+            sma: None, ema: None, rsi: None,
+            macd_line: None, signal_line: None, histogram: None,
+            bb_upper: Some(10_100.0), bb_middle: Some(10_000.0), bb_lower: Some(9_900.0),
+        };
+        let c = TradingEngine::compute_btc_target(&bb, &[], &make_cfg()).unwrap();
+        assert!(((c - 0.15) / 0.7 - 1.0 / 3.0).abs() < 1e-9);
     }
 
     #[test]

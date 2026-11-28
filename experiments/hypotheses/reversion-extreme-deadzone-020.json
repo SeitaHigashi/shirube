@@ -23,7 +23,7 @@
     },
     "rebalance_interval_secs": 60
   },
-  "code_change_summary": "In TradingEngine::compute_btc_target, pass the RSI sub-signal (1 - rsi/100) and the Bollinger %B sub-signal (1 - pct_b/100) through a symmetric dead-zone map before pushing them: with D = 0.20 (a new const REVERSION_DEADZONE), s' = 0.5 + sign(s - 0.5) * max(0, |s - 0.5| - D) / (0.5 - D). So s in [0.3, 0.7] (RSI 30..70, %B 30..70) maps to exactly 0.5, s = 0 or 1 stays 0 or 1, and the map is continuous and monotone in between. Nothing else changes.",
+  "code_change_summary": "In TradingEngine::compute_btc_target, pass the RSI sub-signal (1 - rsi/100) and the Bollinger %B sub-signal (1 - pct_b/100) through a symmetric dead-zone map before pushing them: with D = 0.20 (a new const REVERSION_DEADZONE), s' = 0.5 + sign(s - 0.5) * 0.5 * max(0, |s - 0.5| - D) / (0.5 - D) (the 0.5 factor keeps the endpoints at 0 and 1; corrected 2026-11-28 to match what was implemented and backtested). So s in [0.3, 0.7] (RSI 30..70, %B 30..70) maps to exactly 0.5, s = 0 or 1 stays 0 or 1, and the map is continuous and monotone in between. Nothing else changes.",
   "constraints": [
     "The change is allowed to touch TradingEngine::compute_btc_target's body (only the two reversion sub-signal pushes: RSI and Bollinger %B). It MUST be made only on this hypothesis's own dedicated isolation: \"worktree\" branch -- never as a direct commit to dev/main -- and a promoted PR must flag explicitly that compute_btc_target's body was touched.",
     "Trend sub-signals (SMA/EMA/MACD damped crosses), the family weights (REVERSION 1.0 / TREND 0.25), the sentiment blend, allocation_delta_to_order, the allocation_threshold gate and order sizing MUST stay exactly as on dev.",

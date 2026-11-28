@@ -1278,5 +1278,32 @@
     "sharpe_absolute_delta": -18.22300871149569,
     "note": "Martin & Schoeneborn arXiv:1103.4934. 50k: 618 trades (606 one-lot dust trades), Sharpe -32.80 (-18.22), DD +17.08pp, fee drag 13.2%, return -35.07%. Rule never fires at 500k/5M (results equal the 1m band-edge variant). Branch deleted.",
     "report_path": "experiments/reports/2026-11-25.md"
+  },
+  {
+    "name": "reversion-extreme-deadzone-020",
+    "content_hash": "0599ffe41581b90ef84a7f93ef95eb4e019de215b3845289afde85047ae292df",
+    "tried_at": "2026-11-28T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-11-28.md",
+    "note": "REJECTED ON TRADE COUNT ONLY (85 vs 193 = 44%). Sharpe -11.514 -> -7.736 (+3.78 abs), max DD 14.04 -> 9.98%. Also better at 500k (-16.61 vs -19.62%) and 5M (-13.85 vs -16.46%); no sign flip across capitals. Touches compute_btc_target's body; branch experiment/reversion-extreme-deadzone-020 (03a5cb6) pushed for human review. Hash is of the corrected formula (0.5 factor) that was implemented."
+  },
+  {
+    "name": "intermediate-reversion-horizons-current-config",
+    "content_hash": "bc1def723e017aba873948e95e6230e7f22b9f94a9356dec3c608da1db205d2e",
+    "tried_at": "2026-11-28T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-11-28.md",
+    "note": "REJECTED ON TRADE COUNT ONLY (24 vs 193 = 12%). Sharpe -11.514 -> -4.047 (+7.47 abs), max DD 14.04 -> 8.28%; 50k is only -0.16 Sharpe vs its static mix. Better at 500k (-13.85 vs -19.62%, trades 821 -> 488) and 5M (-11.57 vs -16.46%)."
+  },
+  {
+    "name": "mild-reversion-horizons-current-config",
+    "content_hash": "56e1a15044e58c0cb70ba887037126a448550e6787861bd40312ae8df71c9c63",
+    "tried_at": "2026-11-28T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-11-28.md",
+    "note": "REJECTED ON TRADE COUNT ONLY (81 vs 193 = 42%). Sharpe -11.514 -> -6.846 (+4.67 abs), max DD 14.04 -> 12.09%. Better at 500k (-16.16 vs -19.62%, trades 821 -> 628) and 5M (-13.48 vs -16.46%)."
   }
 ]

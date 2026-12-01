@@ -55,11 +55,30 @@ const REQUEST_INTERVAL: StdDuration = StdDuration::from_millis(750);
 const MAX_RETRIES: u32 = 6;
 const BACKOFF_BASE: StdDuration = StdDuration::from_secs(5);
 
-/// One page of execution history, with `ERR_OVER_API_LIMIT` retried under
-/// exponential backoff.
+/// Whether a failed page fetch is worth retrying under backoff.
 ///
-/// The retention wall (-156) is deliberately *not* retried: it is a terminal
-/// answer about how far history goes, and the caller uses it to stop paging.
+/// Retried: bitFlyer's IP rate limit (`ERR_OVER_API_LIMIT`), and transport
+/// failures where the request never got a response (connect error, timeout,
+/// "error sending request" — e.g. a proxy resetting the connection).
+///
+/// NOTE: transport errors were previously fatal. A 31-day backfill is ~1,000
+/// sequential requests over 10+ minutes and writes nothing until the walk
+/// finishes, so one dropped connection at request 250 discarded every page
+/// fetched so far (observed in the 2026-12-01 cloud routine run).
+///
+/// Not retried: the retention wall (-156), which is a terminal answer about
+/// how far history goes and is used by the caller to stop paging; any other
+/// API error; and request-*builder* errors, which are deterministic.
+fn is_retryable(err: &Error) -> bool {
+    match err {
+        Error::ApiError { code, .. } => *code == ERR_OVER_API_LIMIT,
+        Error::Http(e) => !e.is_builder() && (e.is_connect() || e.is_timeout() || e.is_request()),
+        _ => false,
+    }
+}
+
+/// One page of execution history, with retryable failures (see
+/// [`is_retryable`]) retried under exponential backoff.
 async fn fetch_page_with_retry(
     client: &BitFlyerRestClient,
     product_code: &str,
@@ -72,21 +91,26 @@ async fn fetch_page_with_retry(
             .await
         {
             Ok(page) => return Ok(page),
-            Err(Error::ApiError { code, .. }) if code == ERR_OVER_API_LIMIT => {
+            Err(e) if is_retryable(&e) => {
                 attempt += 1;
                 if attempt > MAX_RETRIES {
-                    return Err(Error::ApiError {
-                        code,
-                        message: format!(
-                            "still rate-limited after {MAX_RETRIES} retries; \
-                             lower the backfill request rate"
-                        ),
+                    // Keep the rate-limit hint for the -1 case; transport
+                    // errors are returned as-is so the cause stays visible.
+                    return Err(match e {
+                        Error::ApiError { code, .. } => Error::ApiError {
+                            code,
+                            message: format!(
+                                "still rate-limited after {MAX_RETRIES} retries; \
+                                 lower the backfill request rate"
+                            ),
+                        },
+                        other => other,
                     });
                 }
                 let wait = BACKOFF_BASE * 2u32.pow(attempt - 1);
                 warn!(
-                    "Rate limited by bitFlyer; backing off {:?} (attempt {}/{})",
-                    wait, attempt, MAX_RETRIES
+                    "Page fetch failed ({}); backing off {:?} (attempt {}/{})",
+                    e, wait, attempt, MAX_RETRIES
                 );
                 tokio::time::sleep(wait).await;
             }
@@ -226,9 +250,7 @@ pub async fn backfill_executions(
         }
         let page = match fetch_page_with_retry(client, product_code, before).await {
             Ok(p) => p,
-            Err(Error::ApiError { code, ref message })
-                if code == ERR_EXECUTION_HISTORY_LIMIT =>
-            {
+            Err(Error::ApiError { code, ref message }) if code == ERR_EXECUTION_HISTORY_LIMIT => {
                 info!("Reached bitFlyer's execution retention wall: {}", message);
                 hit_history_limit = true;
                 break;
@@ -325,7 +347,10 @@ pub async fn backfill_executions(
     rows.sort_by_key(|r| r.timestamp);
 
     if rows.is_empty() {
-        warn!("Backfill produced no bars (fetched {} executions)", executions_fetched);
+        warn!(
+            "Backfill produced no bars (fetched {} executions)",
+            executions_fetched
+        );
     } else {
         db.tickers().insert_stored_batch(&rows).await?;
     }
@@ -364,6 +389,41 @@ mod tests {
             buy_child_order_acceptance_id: String::new(),
             sell_child_order_acceptance_id: String::new(),
         }
+    }
+
+    /// Rate limit and transport failures are retried; the retention wall,
+    /// other API errors and request-builder errors are not.
+    #[tokio::test]
+    async fn is_retryable_classifies_errors() {
+        assert!(is_retryable(&Error::ApiError {
+            code: ERR_OVER_API_LIMIT,
+            message: String::new()
+        }));
+        assert!(!is_retryable(&Error::ApiError {
+            code: ERR_EXECUTION_HISTORY_LIMIT,
+            message: String::new()
+        }));
+        assert!(!is_retryable(&Error::ApiError {
+            code: -500,
+            message: String::new()
+        }));
+
+        // Connection refused on a closed local port: a transport error.
+        let connect = reqwest::Client::new()
+            .get("http://127.0.0.1:1/")
+            .send()
+            .await
+            .unwrap_err();
+        assert!(is_retryable(&Error::Http(connect)));
+
+        // An unparseable URL fails in the builder and must not be retried.
+        let builder = reqwest::Client::new()
+            .get("not a url")
+            .send()
+            .await
+            .unwrap_err();
+        assert!(builder.is_builder());
+        assert!(!is_retryable(&Error::Http(builder)));
     }
 
     #[test]

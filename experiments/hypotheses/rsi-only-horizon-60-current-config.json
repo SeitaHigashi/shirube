@@ -1,0 +1,26 @@
+{
+  "name": "rsi-only-horizon-60-current-config",
+  "kind": "parameter",
+  "rationale": "Decomposition of 2026-11-28's best result. rsi 60 / bb 90 gave +7.47 Sharpe at 50k but lengthened both reversion inputs at once. This lengthens only RSI (42 -> 60) and keeps bollinger 60, to find which input drives the improvement. If RSI alone keeps most of the gain with a smaller trade-count cut, that is the path to a variant that clears MIN_TRADE_COUNT_RATIO. It is cost-side, per the warning rule.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 60,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

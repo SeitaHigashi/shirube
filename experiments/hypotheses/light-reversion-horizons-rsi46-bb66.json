@@ -1,0 +1,26 @@
+{
+  "name": "light-reversion-horizons-rsi46-bb66",
+  "kind": "parameter",
+  "rationale": "Cost-side, from 2026-11-28 lead #2. Longer reversion windows are monotone on that run: rsi 42/bb 60 -> 50/75 -> 60/90 gave 50k Sharpe -11.51 -> -6.85 -> -4.05, but kept only 42% / 12% of baseline trades and so failed MIN_TRADE_COUNT_RATIO. This is a smaller dose (rsi 46 / bollinger 66), placed between baseline and the mild dose, to try to keep at least 50% of the 50k trade count while keeping part of the Sharpe and drawdown gain. It is required by the warning rule (30+ consecutive negative runs at 500k): it targets turnover from the signal side.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 46,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 66,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

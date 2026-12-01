@@ -1,0 +1,26 @@
+{
+  "name": "bollinger-std-25-current-config",
+  "kind": "parameter",
+  "rationale": "Cost-side, signal-side smoothing by a different lever. Widening the bands from 2.0 to 2.5 std compresses %B toward 50 for ordinary moves. That lowers the Bollinger sub-signal's amplitude, so the composite crosses the 0.10 gate less often, without lengthening any lookback. 2026-11-28 found the dead zone (a nonlinear amplitude cut on RSI and %B) less effective than longer windows. This tests a linear amplitude cut on %B alone, on the current config (MACD 52/104/18, rsi 42, bb 60, 60s cadence). The 'wider-bollinger-band-2.5std' example was never run against this config.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.5,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

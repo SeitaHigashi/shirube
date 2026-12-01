@@ -1305,5 +1305,29 @@
     "sharpe_improvement_pct": null,
     "report_path": "experiments/reports/2026-11-28.md",
     "note": "REJECTED ON TRADE COUNT ONLY (81 vs 193 = 42%). Sharpe -11.514 -> -6.846 (+4.67 abs), max DD 14.04 -> 12.09%. Better at 500k (-16.16 vs -19.62%, trades 821 -> 628) and 5M (-13.48 vs -16.46%)."
+  },
+  {
+    "name": "light-reversion-horizons-rsi46-bb66",
+    "content_hash": "4a57d62c7c434b3cb59c31642a0d3a2ec10dec499e8e627ee81c1429f8b73f4f",
+    "tried_at": "2026-12-01T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-01.md"
+  },
+  {
+    "name": "bollinger-std-25-current-config",
+    "content_hash": "9ec092de7688d7c9d8957b8843b28b0cfecebc945b196a1e3cdca93fcf44a079",
+    "tried_at": "2026-12-01T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-01.md"
+  },
+  {
+    "name": "rsi-only-horizon-60-current-config",
+    "content_hash": "76a688303251e95551772e9c83f02794e20e3a0c5e22b8dafba40d4cb7ca280e",
+    "tried_at": "2026-12-01T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-01.md"
   }
 ]

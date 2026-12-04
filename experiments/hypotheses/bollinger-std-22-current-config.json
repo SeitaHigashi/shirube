@@ -1,0 +1,26 @@
+{
+  "name": "bollinger-std-22-current-config",
+  "kind": "parameter",
+  "rationale": "Cost-side, a smaller dose of 2026-12-01's bollinger-std-25-current-config, which gave the best 50k Sharpe delta of that run (+5.16, max DD -3.71 pp) but collapsed trades 127 -> 5 and failed MIN_TRADE_COUNT_RATIO. The horizon lever showed a light dose is anti-throttling at 50k (rsi46/bb66 raised trades); this tests whether the amplitude lever behaves differently at a light dose (std 2.0 -> 2.2), i.e. whether there is a middle ground that keeps >= 50% of baseline trades while improving Sharpe. Only bollinger_std changes.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.2,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

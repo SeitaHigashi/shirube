@@ -1,0 +1,26 @@
+{
+  "name": "macd-doubled-periods-current-config",
+  "kind": "parameter",
+  "rationale": "Cost-side, trend-family only, from 2026-12-01 lead #2 ('a trend-only or MACD-side change that does not touch the reversion family, on the current MACD 52/104/18 config'). Every reversion-side dose tried 11-28..12-01 either raised 50k turnover (rsi46/bb66: 127 -> 175 trades) or collapsed it below MIN_TRADE_COUNT_RATIO (bb std 2.5: 5 trades; rsi 60: 7). The trend family carries quarter weight, so doubling MACD to 104/208/36 should slow histogram sign flips without the large composite amplitude change that collapses 50k trading. Leaves RSI 42 / BB 60/2.0 / SMA 200 / EMA 100 untouched. Needs warmup >= 208+36 bars; the standard 300 covers it.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 60,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

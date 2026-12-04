@@ -1,0 +1,26 @@
+{
+  "name": "slower-trend-lines-sma400-ema200-current-config",
+  "kind": "parameter",
+  "rationale": "Cost-side, trend family only, the second half of 2026-12-01 lead #2. Doubles the SMA/EMA reference lines (200/100 -> 400/200 one-minute bars, ~6.7h/3.3h) on the current config while leaving MACD and both reversion inputs unchanged. The damped crossover saturates at 0.5% separation, so slower lines flip less often around price. This is a much smaller dose than the rejected trend-family-beyond-5h-horizons (SMA 1440 / EMA 720 / MACD 360/780/270, 2026-09-28), which changed every trend input at once on an older config. Warmup must cover 400 bars: run with --warmup-candles 450 (excluded from the report, so the evaluated window matches the baseline).",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 400,
+    "ema_period": 200,
+    "rsi_period": 42,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

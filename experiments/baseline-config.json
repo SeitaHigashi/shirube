@@ -9,7 +9,7 @@
   "macd_slow": 208,
   "macd_signal": 36,
   "bollinger_period": 60,
-  "bollinger_std": 2.0,
+  "bollinger_std": 2.1,
   "ta_weight": 0.7,
   "sentiment_weight": 0.3,
   "zone": {

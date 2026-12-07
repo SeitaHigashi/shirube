@@ -1,0 +1,35 @@
+{
+  "name": "bollinger-std-21-current-config",
+  "kind": "parameter",
+  "rationale": "Cost-side, follows 2026-12-04 lead #2. bollinger-std-22-current-config was the best variant at every capital on 12-04 (50k Sharpe +2.48, DD -2.41pp, also +1.3pp at 500k) but failed MIN_TRADE_COUNT_RATIO at 0.47 (77/165). The amplitude lever throttled monotonically (2.5 -> 5 trades on 12-01, 2.2 -> 77), so a smaller dose (2.0 -> 2.1) should keep >= 50% of baseline trades while retaining part of the gain. Only bollinger_std changes. Literature support is generic (a no-trade buffer reduces value paid away crossing the spread under linear costs).",
+  "paper_reference": {
+    "title": "Mean Reversion Pays, but Costs",
+    "authors": "Martin, R. J.; Schoeneborn, T.",
+    "venue_year": "arXiv:1103.4934, 2011",
+    "url": "https://arxiv.org/abs/1103.4934",
+    "key_claim": "Under linear transaction costs a mean-reversion strategy pays away much of its value crossing bid-offers unless trading is restricted to outside a buffer around the target.",
+    "pros": "Directly matches shirube's measured situation (a reversion-heavy composite losing to its static mix with large fee drag); a wider Bollinger band is a buffer on the reversion sub-signal.",
+    "cons": "Theoretical continuous-time OU model, not BTC/JPY data; says nothing about the optimal multiplier for a 60-bar 1-minute band; the real gating effect at 50k comes from the 0.001 BTC lot floor, which the paper does not model."
+  },
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

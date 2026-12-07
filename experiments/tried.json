@@ -1338,7 +1338,8 @@
     "sharpe_improvement_pct": null,
     "sharpe_absolute_delta": 1.05978171590899,
     "report_path": "experiments/reports/2026-12-04.md",
-    "note": "PROMOTED (PR #37). 50k Sharpe +1.06, DD -1.16pp, trades 115/165 (0.70). Neutral-to-slightly-worse at 500k/5M (~-0.1pp return)."
+    "note": "PROMOTED (PR #37). 50k Sharpe +1.06, DD -1.16pp, trades 115/165 (0.70). Neutral-to-slightly-worse at 500k/5M (~-0.1pp return).",
+    "reproduction_2026-12-07": "Did NOT reproduce on the 2026-11-23..2026-12-07 holdout: 50k Sharpe -0.005, DD +0.26pp, trades 148/144 -> would be rejected. Diagnostic re-run only, not a new registry record."
   },
   {
     "name": "bollinger-std-22-current-config",
@@ -1359,5 +1360,35 @@
     "sharpe_absolute_delta": 0.30911668413865456,
     "report_path": "experiments/reports/2026-12-04.md",
     "note": "Rejected: 50k DD +1.21pp (Sharpe +0.31, trades 202/165). Worse at 500k/5M (-1.8/-1.6pp). Run with --warmup-candles 450."
+  },
+  {
+    "name": "bollinger-std-21-current-config",
+    "content_hash": "f4f754480e4d2819121c1c1a84c3382956afef874543a9837eba00cb0ab2f831",
+    "tried_at": "2026-12-07T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": -0.4685779818415039,
+    "report_path": "experiments/reports/2026-12-07.md",
+    "note": "Rejected: 50k Sharpe -0.47 (DD -0.15pp, trades 152/144). Worse at 500k (-0.86pp), better at 5M (+0.55pp)."
+  },
+  {
+    "name": "bollinger-std-22-macd-doubled-current-config",
+    "content_hash": "b80672c0b8ded1c7d50ab56e69d84b45545cda16ada243ed8e87571612a467c6",
+    "tried_at": "2026-12-07T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": -0.5908604403725253,
+    "report_path": "experiments/reports/2026-12-07.md",
+    "note": "Rejected: 50k Sharpe -0.59 (DD -0.37pp, trades 160/144, anti-throttling). Worse at 500k (-0.37pp), better at 5M (+0.93pp)."
+  },
+  {
+    "name": "bollinger-std-21-macd-doubled-current-config",
+    "content_hash": "e2ceab61950771c3a61511c95c78ff0c466d1c9ad0b1f3e9ddb5b8a1d036dc46",
+    "tried_at": "2026-12-07T19:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 0.39867140263541856,
+    "report_path": "experiments/reports/2026-12-07.md",
+    "note": "PROMOTED (PR #38), low confidence. 50k Sharpe +0.40, DD -2.05pp, trades 102/144 (0.71). 500k -0.38pp/-0.53 Sharpe, 5M +1.04pp. Non-monotonic neighbours suggest a lot-floor effect."
   }
 ]

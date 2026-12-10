@@ -1339,7 +1339,8 @@
     "sharpe_absolute_delta": 1.05978171590899,
     "report_path": "experiments/reports/2026-12-04.md",
     "note": "PROMOTED (PR #37). 50k Sharpe +1.06, DD -1.16pp, trades 115/165 (0.70). Neutral-to-slightly-worse at 500k/5M (~-0.1pp return).",
-    "reproduction_2026-12-07": "Did NOT reproduce on the 2026-11-23..2026-12-07 holdout: 50k Sharpe -0.005, DD +0.26pp, trades 148/144 -> would be rejected. Diagnostic re-run only, not a new registry record."
+    "reproduction_2026-12-07": "Did NOT reproduce on the 2026-11-23..2026-12-07 holdout: 50k Sharpe -0.005, DD +0.26pp, trades 148/144 -> would be rejected. Diagnostic re-run only, not a new registry record.",
+    "reproduction_2026-12-10": "FAILED again: 50k Sharpe -0.61 abs, DD -1.73pp, trades 165/154 on 2026-11-26..12-10; would be rejected."
   },
   {
     "name": "bollinger-std-22-current-config",
@@ -1389,6 +1390,37 @@
     "sharpe_improvement_pct": null,
     "sharpe_absolute_delta": 0.39867140263541856,
     "report_path": "experiments/reports/2026-12-07.md",
-    "note": "PROMOTED (PR #38), low confidence. 50k Sharpe +0.40, DD -2.05pp, trades 102/144 (0.71). 500k -0.38pp/-0.53 Sharpe, 5M +1.04pp. Non-monotonic neighbours suggest a lot-floor effect."
+    "note": "PROMOTED (PR #38), low confidence. 50k Sharpe +0.40, DD -2.05pp, trades 102/144 (0.71). 500k -0.38pp/-0.53 Sharpe, 5M +1.04pp. Non-monotonic neighbours suggest a lot-floor effect.",
+    "reproduction_2026-12-10": "FAILED: 50k Sharpe -0.64 abs, DD -2.04pp, trades 149/154 on 2026-11-26..12-10; would be rejected."
+  },
+  {
+    "name": "rebalance-spacing-60m-current-config",
+    "content_hash": "a53924b01ed35fa8ed8e54cd150f18bf93a90e95dd2406055fad5595147dd5d8",
+    "tried_at": "2026-12-10T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 2.6433551891269635,
+    "report_path": "experiments/reports/2026-12-10.md",
+    "note": "Rejected ONLY on trade-count ratio (40/154=0.26). 50k Sharpe +2.64 abs, DD -4.61pp, return -16.97 -> -11.16%; first variant on record with positive sharpe_minus_static_mix at 50k (+0.22) and 5M (+0.43). Better at every capital (500k -21.74 -> -12.07%, 5M -20.33 -> -10.99%), monotonic with the 30m dose. Needs human decision on the trade-count criterion for turnover hypotheses."
+  },
+  {
+    "name": "rebalance-spacing-30m-current-config",
+    "content_hash": "95878add5c87989095fa162991d9c0c6b604e7b3b687a8938d51e6cc1a777ddd",
+    "tried_at": "2026-12-10T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 0.7492477238062989,
+    "report_path": "experiments/reports/2026-12-10.md",
+    "note": "Rejected ONLY on trade-count ratio (75/154=0.487, threshold 0.5). 50k Sharpe +0.75 abs, DD -0.32pp. 500k -21.74 -> -16.67%, 5M -20.33 -> -15.05%. Monotonic dose between 60s and 3600s."
+  },
+  {
+    "name": "daily-drawdown-03-current-config",
+    "content_hash": "86e42fb9f27a0a45a3606a2ad790af93027cccef268a137beabe461c9ea101f8",
+    "tried_at": "2026-12-10T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": -0.13395850484225846,
+    "report_path": "experiments/reports/2026-12-10.md",
+    "note": "Rejected on Sharpe (-0.13 abs). DD -0.57pp, trades 145/154, CB trips 3 -> 4. 500k worse (-22.63 vs -21.74%), 5M slightly better (-19.96 vs -20.33%)."
   }
 ]

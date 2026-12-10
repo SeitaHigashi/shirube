@@ -1,0 +1,26 @@
+{
+  "name": "daily-drawdown-03-current-config",
+  "kind": "parameter",
+  "rationale": "Risk-side. The 12-07 window had 2 circuit-breaker trips at 50k (3 at 500k) during a ~22% BTC decline, and the strategy's max DD (21.5%) exceeded its static mix's (16.8%). Tightening max_daily_drawdown 0.05 -> 0.03 on the current config tests whether halting earlier on bad days cuts the drawdown excess; the only prior test (tighter-daily-drawdown-breaker, 0.02) ran on the old 0.2/0.8 zone and threshold 0.15 config.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.03,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 60
+  }
+}

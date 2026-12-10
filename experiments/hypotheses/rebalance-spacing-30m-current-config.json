@@ -1,0 +1,35 @@
+{
+  "name": "rebalance-spacing-30m-current-config",
+  "kind": "parameter",
+  "rationale": "Dose neighbour of rebalance-spacing-60m-current-config (1800s). Run together so the 50k response can be checked for monotonicity across 60s -> 1800s -> 3600s, the check the 12-07 report found failing for the bb/MACD doses and used to discount PR #38.",
+  "paper_reference": {
+    "title": "Optimal Rebalancing Frequencies for Multidimensional Portfolios",
+    "authors": "Ekren, Liu, Muhle-Karbe",
+    "venue_year": "arXiv:1510.05097, 2015",
+    "url": "https://arxiv.org/abs/1510.05097",
+    "key_claim": "Under proportional costs the optimal time-based rebalancing interval grows with the cost level, and a coarse fixed interval recovers most of the utility of the optimal policy.",
+    "pros": "shirube's 50k baseline pays ~3.5% fee drag over 14 days at 10 trades/day, and its timing loses to its own static mix; a coarser rebalance clock is the paper's direct prescription for a cost-dominated rebalancer.",
+    "cons": "Black-Scholes frictionless-signal setting with yearly horizons, not a 1-minute BTC/JPY signal; the paper also finds move-based (threshold) rules beat time-based ones, and at 50k the threshold lever is inert under the 0.001 BTC lot floor, which can also reverse a throttle's sign (see 2026-09-21 signal_block_secs)."
+  },
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 52,
+    "macd_slow": 104,
+    "macd_signal": 18,
+    "bollinger_period": 60,
+    "bollinger_std": 2.0,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1800
+  }
+}

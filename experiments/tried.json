@@ -1422,5 +1422,35 @@
     "sharpe_absolute_delta": -0.13395850484225846,
     "report_path": "experiments/reports/2026-12-10.md",
     "note": "Rejected on Sharpe (-0.13 abs). DD -0.57pp, trades 145/154, CB trips 3 -> 4. 500k worse (-22.63 vs -21.74%), 5M slightly better (-19.96 vs -20.33%)."
+  },
+  {
+    "name": "rebalance-spacing-20m-bb21-macd2x",
+    "content_hash": "a57782b1c394f4d739aa069ed8f6fbeb0759d1d2b2873673d6a30bc5c28a99f1",
+    "tried_at": "2026-12-13T19:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 1.9724405094533166,
+    "report_path": "experiments/reports/2026-12-13.md",
+    "note": "Pro: Sharpe ratio improved by 1.972 (baseline was non-positive: -8.295); Pro: max drawdown did not worsen (18.03% -> 17.08%); Pro: trade count is 57% of baseline (83 vs 145), sample size acceptable — PR #39"
+  },
+  {
+    "name": "rebalance-spacing-25m-bb21-macd2x",
+    "content_hash": "1593aa5b19658615b5f0cdf0f1d89495914123fe3828bd4bc9493e1b8fb504af",
+    "tried_at": "2026-12-13T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 2.0113972628842367,
+    "report_path": "experiments/reports/2026-12-13.md",
+    "note": "Pro: Sharpe ratio improved by 2.011 (baseline was non-positive: -8.295); Con: max drawdown worsened by 0.79pp (18.03% -> 18.82%); Con: trade count collapsed to 32% of baseline (47 vs 145) — sample too small to trust"
+  },
+  {
+    "name": "rebalance-spacing-60m-bb21-macd2x",
+    "content_hash": "4b6e21f85ea1353eeef3fbd6203b8e087ba4fb405da1383fe938d05ed41c2fb2",
+    "tried_at": "2026-12-13T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 2.720018684588257,
+    "report_path": "experiments/reports/2026-12-13.md",
+    "note": "Pro: Sharpe ratio improved by 2.720 (baseline was non-positive: -8.295); Pro: max drawdown did not worsen (18.03% -> 17.33%); Con: trade count collapsed to 23% of baseline (34 vs 145) — sample too small to trust"
   }
 ]

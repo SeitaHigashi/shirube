@@ -1,0 +1,35 @@
+{
+  "name": "rebalance-spacing-10m-bb21-macd2x",
+  "kind": "parameter",
+  "rationale": "Cost-side (warning rule: 36+ consecutive negative runs). 12-13 measured Sharpe monotonic in the spacing dose (60s/20m/25m/60m) but 50k trade count falling by cliffs (145/83/47/34). #39 (20m) is still unmerged, so the 60s baseline is still live. A 10m dose fills in the bottom of the dose-response curve on a window with 3 fresh days, and very likely clears the 0.5 trade ratio.",
+  "paper_reference": {
+    "title": "Optimal Rebalancing Frequencies for Multidimensional Portfolios",
+    "authors": "Ekren, Liu, Muhle-Karbe",
+    "venue_year": "arXiv:1510.05097, 2015",
+    "url": "https://arxiv.org/abs/1510.05097",
+    "key_claim": "Under proportional costs a coarse fixed rebalancing interval recovers most of the utility of the optimal policy.",
+    "pros": "The 12-10 run measured exactly this: spacing 60s->3600s improved 50k Sharpe by +2.64 on the pre-merge config, monotonically, at every capital.",
+    "cons": "Black-Scholes setting with no predictive signal and yearly horizons; the paper prefers move-based rules, which are inert at 50k under the 0.001 BTC lot floor; slower rebalancing at ~50% exposure is structurally a step towards the static mix rather than evidence of alpha."
+  },
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 60,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 600
+  }
+}

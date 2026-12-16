@@ -1,0 +1,35 @@
+{
+  "name": "rebalance-spacing-20m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "Literature-motivated. With the 20m cadence from #39, the reversion family (RSI 42, Bollinger 60 one-minute bars) looks at horizons shorter than the rebalance spacing itself. De Nicola reports BTC mean reversion is strongest at 1-4h. Doubling RSI to 84 and Bollinger to 120 moves those sub-signals to roughly 1.5-2h, a horizon the 20m cadence can actually act on. The bb std (2.1) and MACD (104/208/36) stay as merged.",
+  "paper_reference": {
+    "title": "On the Intraday Behavior of Bitcoin",
+    "authors": "De Nicola",
+    "venue_year": "Ledger, 2021",
+    "url": "https://ledger.pitt.edu/ojs/ledger/article/view/213",
+    "key_claim": "Significant negative first-order autocorrelation of BTC returns at 1, 2 and 4 hour horizons; larger moves revert more strongly.",
+    "pros": "Same asset; the horizons map directly onto the RSI/Bollinger periods shirube expresses in 1-minute bars; the claim motivates aligning the reversion lookbacks with the slower cadence just promoted.",
+    "cons": "2015-2018 sample, which predates the current derivatives and liquidity regime; the study uses USD venues, not bitFlyer JPY; no transaction-cost model; earlier reversion-horizon variants here (intermediate-reversion-horizons-current-config, longer-reversion-horizons) were rejected on 60s cadence."
+  },
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1200
+  }
+}

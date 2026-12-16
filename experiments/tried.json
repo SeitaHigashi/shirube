@@ -1452,5 +1452,35 @@
     "sharpe_absolute_delta": 2.720018684588257,
     "report_path": "experiments/reports/2026-12-13.md",
     "note": "Pro: Sharpe ratio improved by 2.720 (baseline was non-positive: -8.295); Pro: max drawdown did not worsen (18.03% -> 17.33%); Con: trade count collapsed to 23% of baseline (34 vs 145) — sample too small to trust"
+  },
+  {
+    "name": "rebalance-spacing-10m-bb21-macd2x",
+    "content_hash": "1ab0b0c5d7ef083a39601eb01fac9b32f04a07cb76b305d8b7713adb467f3bb3",
+    "tried_at": "2026-12-16T19:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 1.6898510368723372,
+    "report_path": "experiments/reports/2026-12-16.md",
+    "note": "Pro: Sharpe ratio improved by 1.690 (baseline was non-positive: -11.187); Pro: max drawdown did not worsen (22.80% -> 20.16%); Pro: trade count is 60% of baseline (119 vs 199), sample size acceptable"
+  },
+  {
+    "name": "rebalance-spacing-15m-bb21-macd2x",
+    "content_hash": "6d221966e34adb476dfb8d2e5e51307ceb78fb0db6a5ace1b9bb91fde4a77f16",
+    "tried_at": "2026-12-16T19:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 2.5837706083929692,
+    "report_path": "experiments/reports/2026-12-16.md",
+    "note": "Pro: Sharpe ratio improved by 2.584 (baseline was non-positive: -11.187); Pro: max drawdown did not worsen (22.80% -> 18.32%); Pro: trade count is 56% of baseline (111 vs 199), sample size acceptable"
+  },
+  {
+    "name": "rebalance-spacing-20m-reversion-2h-horizons",
+    "content_hash": "a048962f69feeecbda028da994e5fcc283f209999e64b66014d6c95101f7ac90",
+    "tried_at": "2026-12-16T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "sharpe_absolute_delta": 4.3787876011687645,
+    "report_path": "experiments/reports/2026-12-16.md",
+    "note": "Pro: Sharpe ratio improved by 4.379 (baseline was non-positive: -11.187); Pro: max drawdown did not worsen (22.80% -> 14.97%); Con: trade count collapsed to 7% of baseline (14 vs 199) — sample too small to trust"
   }
 ]

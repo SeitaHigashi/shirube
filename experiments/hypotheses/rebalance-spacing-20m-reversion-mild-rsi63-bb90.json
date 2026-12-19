@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-20m-reversion-mild-rsi63-bb90",
+  "kind": "parameter",
+  "rationale": "2026-12-16 lead #3. rebalance-spacing-20m-reversion-2h-horizons (RSI 84 / Bollinger 120) gave the largest Sharpe gain recorded (+4.38 at 50k) and held at 500k/5M on 106 trades, but was rejected on 50k trade count (0.07). Now that 20m spacing is the merged baseline, a half-way dose (RSI 63 / Bollinger 90, ~1-1.5h horizons) tests whether part of the reversion gain survives while keeping 50k trades above 0.5x.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 63,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 90,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1200
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-30m-bb21-macd2x",
+  "kind": "parameter",
+  "rationale": "Cost-side hypothesis required by the warning rule (37th consecutive negative run). With 20m now the merged baseline, 30m is the next untried spacing dose on the bb21/MACD-2x config (25m was rejected on 12-13 against the 60s baseline at 0.32 trade ratio; the ratio is now measured against the 20m baseline's lower trade count). Spacing reduced fees and improved Sharpe monotonically at 500k/5M on every run so far.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 42,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 60,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1800
+  }
+}

@@ -1482,5 +1482,29 @@
     "sharpe_absolute_delta": 4.3787876011687645,
     "report_path": "experiments/reports/2026-12-16.md",
     "note": "Pro: Sharpe ratio improved by 4.379 (baseline was non-positive: -11.187); Pro: max drawdown did not worsen (22.80% -> 14.97%); Con: trade count collapsed to 7% of baseline (14 vs 199) — sample too small to trust"
+  },
+  {
+    "name": "rebalance-spacing-20m-reversion-mild-rsi63-bb90",
+    "content_hash": "0a90da43236286c4e54fefa90f0691399369a72230bf77a21c0b71ea59413518",
+    "tried_at": "2026-12-19T19:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-19.md"
+  },
+  {
+    "name": "rebalance-spacing-30m-bb21-macd2x",
+    "content_hash": "4ce8b4ef82e3fed2567d8216c8d2a43b0ae384b1587119a6e7752e5bfd5ea14c",
+    "tried_at": "2026-12-19T19:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-19.md"
+  },
+  {
+    "name": "rebalance-spacing-15m-reversion-2h-horizons",
+    "content_hash": "d6f2c7d8aa8e4d40211006f6614dd1ece47c3a66c090a3a8898dd76b7034f31e",
+    "tried_at": "2026-12-19T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-19.md"
   }
 ]

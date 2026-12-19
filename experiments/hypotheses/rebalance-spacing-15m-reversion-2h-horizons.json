@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-15m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "2026-12-16 lead #3. The RSI 84 / Bollinger 120 reversion horizons were the strongest result recorded (+4.38 Sharpe at 50k, best at 500k/5M) but traded only 14 times at 50k on 20m spacing. Pairing the same horizons with the 15m spacing that passed on 12-16 restores some rebalance opportunities and tests whether the reversion gain holds with a trade count the promotion rule can accept.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 900
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-10m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "2026-12-19 lead #2/#3. RSI 84 / Bollinger 120 was the best variant at every capital on 12-16 (20m) and 12-19 (15m, Sharpe +2.88 at 50k) but failed the 0.5x trade-count rule (0.07, 0.39). 15m spacing raised the ratio from 0.07 to 0.39; 10m spacing tests whether faster rebalancing recovers enough trades to clear 0.5x while keeping the reversion-horizon gain.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 600
+  }
+}

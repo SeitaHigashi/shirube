@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-30m-reversion-mild-rsi63-bb90",
+  "kind": "parameter",
+  "rationale": "2026-12-19 lead #1. PRs #42 (RSI 63 / Bollinger 90) and #43 (rebalance_interval_secs 1800) were both promoted but change different fields and their combination is untested. This tests the combination directly so the human merge decision has data. It is also the cost-side hypothesis the warning rule requires (38th consecutive negative run): both components cut turnover.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 63,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 90,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1800
+  }
+}

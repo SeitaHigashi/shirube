@@ -4,11 +4,11 @@
   "max_daily_drawdown": 0.05,
   "sma_period": 200,
   "ema_period": 100,
-  "rsi_period": 42,
+  "rsi_period": 63,
   "macd_fast": 104,
   "macd_slow": 208,
   "macd_signal": 36,
-  "bollinger_period": 60,
+  "bollinger_period": 90,
   "bollinger_std": 2.1,
   "ta_weight": 0.7,
   "sentiment_weight": 0.3,
@@ -17,5 +17,5 @@
     "hold_jpy_below": 0.1,
     "hold_btc_above": 0.9
   },
-  "rebalance_interval_secs": 1200
+  "rebalance_interval_secs": 1800
 }

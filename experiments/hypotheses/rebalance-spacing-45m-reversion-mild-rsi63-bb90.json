@@ -1,0 +1,35 @@
+{
+  "name": "rebalance-spacing-45m-reversion-mild-rsi63-bb90",
+  "kind": "parameter",
+  "rationale": "This is the cost-side hypothesis that the warning rule requires: the baseline is negative against its static mix for the 39th consecutive run. Raising spacing 1200\u21921800 combined additively with the reversion change on 12-21 (+2.33 Sharpe, against +0.99 for spacing alone). This tests the next spacing step, 2700s, on the current horizons.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 63,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 90,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 2700
+  },
+  "paper_reference": {
+    "title": "On Frequency-Based Optimal Portfolio with Transaction Costs",
+    "authors": "unverified (abstract/summary only)",
+    "venue_year": "arXiv:2301.02754, 2023",
+    "url": "https://arxiv.org/pdf/2301.02754",
+    "key_claim": "Transaction costs damage frequency-based portfolios most at high rebalance frequencies; at a 0.1% crypto cost, minute-level rebalancing yields negative Sharpe.",
+    "pros": "Finds that cost drag concentrates at high rebalance frequencies. At a 0.1% crypto cost, minute-level rebalancing turns Sharpe negative, which matches the fee drag seen here.",
+    "cons": "A portfolio-optimization setup, not an RSI/BB timing signal. Its sample and fee model differ from bitFlyer BTC/JPY, and only the abstract/summary was read."
+  }
+}

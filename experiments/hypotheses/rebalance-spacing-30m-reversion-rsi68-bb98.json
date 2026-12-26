@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-30m-reversion-rsi68-bb98",
+  "kind": "parameter",
+  "rationale": "This is 2026-12-21 lead #3. With #44 merged, the baseline is 30m spacing with RSI 63 / BB 90. On 12-21 the 50k trade count collapsed between RSI 63 (about 58 trades) and RSI 74 (13 trades), while the longer horizons were best at the diagnostic capitals. This tests the intermediate dose RSI 68 / BB 98, which may fall on the safe side of the trade cliff.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 68,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 98,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1800
+  }
+}

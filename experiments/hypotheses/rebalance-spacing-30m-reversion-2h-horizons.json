@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-30m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "Selected on the train window only (2026-11-26T06:00Z .. 2026-12-12T23:00Z), before any holdout run. Isolates the RSI 84 / Bollinger 120 horizons on the merged 30m baseline, which no earlier run tested, so the 45m companion's effect can be split between horizon and spacing. On train: Sharpe -5.49 vs -6.39 at 50k, -6.63 vs -7.06 at 500k.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1800
+  }
+}

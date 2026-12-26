@@ -1,0 +1,26 @@
+{
+  "name": "slower-trend-lines-sma400-ema200-30m-rsi63-bb90",
+  "kind": "parameter",
+  "rationale": "Selected on the train window only (2026-11-26T06:00Z .. 2026-12-12T23:00Z), before any holdout run. The merges of #42-#44 lengthened the reversion and MACD horizons but left SMA 200 / EMA 100 untouched, so the trend lines are now fast relative to the rest. On train at 50k: Sharpe -5.45 vs -6.39, max drawdown 18.76% vs 20.64%. Counter-evidence: at 500k it was slightly worse (-7.16 vs -7.06).",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 400,
+    "ema_period": 200,
+    "rsi_period": 63,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 90,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 1800
+  }
+}

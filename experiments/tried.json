@@ -1563,5 +1563,32 @@
     "sharpe_improvement_pct": -26.371551097690975,
     "report_path": "experiments/reports/2026-12-26.md",
     "note": "Con: Sharpe ratio improvement -26.4% is below the 10% threshold; Con: max drawdown worsened by 0.01pp (6.23% -> 6.24%); Pro: trade count is 233% of baseline (7 vs 3), sample size acceptable"
+  },
+  {
+    "name": "rebalance-spacing-45m-reversion-2h-horizons",
+    "content_hash": "9ff64e9eeb30cdbd3e531d983212d131512f5538e77ec3e97beebdd02d20440d",
+    "tried_at": "2026-12-26T23:00:00Z",
+    "verdict": "promoted",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-26-run2.md",
+    "note": "Pro: Sharpe ratio improved by 1.425 (baseline was non-positive: -0.750); Pro: max drawdown did not worsen (6.67% -> 6.64%); Pro: trade count is 52% of baseline (36 vs 69), sample size acceptable"
+  },
+  {
+    "name": "rebalance-spacing-30m-reversion-2h-horizons",
+    "content_hash": "ccf6c1de6f353e5aca41af35c2dbb21ef1945901d976aa946f829a7c16e4c176",
+    "tried_at": "2026-12-26T23:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-26-run2.md",
+    "note": "Pro: Sharpe ratio improved by 1.295 (baseline was non-positive: -0.750); Con: max drawdown worsened by 0.06pp (6.67% -> 6.73%); Pro: trade count is 54% of baseline (37 vs 69), sample size acceptable"
+  },
+  {
+    "name": "slower-trend-lines-sma400-ema200-30m-rsi63-bb90",
+    "content_hash": "4b69b6548e9f64176a7f28a4dcaffbab78ca118f68a734cedff77f2483aee2ac",
+    "tried_at": "2026-12-26T23:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": null,
+    "report_path": "experiments/reports/2026-12-26-run2.md",
+    "note": "Con: Sharpe ratio absolute improvement -1.578 is below the 0.1 threshold (baseline non-positive); Con: max drawdown worsened by 0.33pp (6.67% -> 7.00%); Pro: trade count is 119% of baseline (82 vs 69), sample size acceptable"
   }
 ]

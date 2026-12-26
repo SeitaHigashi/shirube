@@ -1,0 +1,35 @@
+{
+  "name": "rebalance-spacing-45m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "Selected on the train window only (2026-11-26T06:00Z .. 2026-12-12T23:00Z), before any holdout run. Cost-side hypothesis required by the warning rule. RSI 84 / Bollinger 120 was blocked only by the trade-count ratio at 10m, 15m and 20m spacing (12-16, 12-19, 12-21), while 45m spacing improved 500k/5M on 12-26. On train it was the best of 11 screened configs at 50k: Sharpe -4.95 vs -6.39 for the baseline, fees 507 vs 812 JPY.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 2700
+  },
+  "paper_reference": {
+    "title": "On the Intraday Behavior of Bitcoin",
+    "authors": "De Nicola",
+    "venue_year": "Ledger, 2021",
+    "url": "https://ledger.pitt.edu/ojs/ledger/article/view/213",
+    "key_claim": "Significant negative first-order autocorrelation of BTC returns at 1, 2 and 4 hour horizons; larger moves revert more strongly.",
+    "pros": "Same asset; the horizons map directly onto the RSI/Bollinger periods shirube expresses in 1-minute bars; the claim motivates aligning the reversion lookbacks with the slower cadence just promoted.",
+    "cons": "2015-2018 sample, which predates the current derivatives and liquidity regime; the study uses USD venues, not bitFlyer JPY; no transaction-cost model; earlier reversion-horizon variants here (intermediate-reversion-horizons-current-config, longer-reversion-horizons) were rejected on 60s cadence."
+  }
+}

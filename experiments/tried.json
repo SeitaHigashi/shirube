@@ -1590,5 +1590,32 @@
     "sharpe_improvement_pct": null,
     "report_path": "experiments/reports/2026-12-26-run2.md",
     "note": "Con: Sharpe ratio absolute improvement -1.578 is below the 0.1 threshold (baseline non-positive); Con: max drawdown worsened by 0.33pp (6.67% -> 7.00%); Pro: trade count is 119% of baseline (82 vs 69), sample size acceptable"
+  },
+  {
+    "name": "zone-full-width-45m-reversion-2h-horizons",
+    "content_hash": "261e5e5ac7e764b2468ff932a05d45209eb71d1669731aea32a4b677226fec56",
+    "tried_at": "2026-12-31T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": 40.243332270715214,
+    "report_path": "experiments/reports/2026-12-31.md",
+    "note": "Pro: Sharpe ratio improved 40.2% (2.558 -> 3.588); Pro: max drawdown did not worsen (3.73% -> 3.34%); Con: trade count collapsed to 3% of baseline (1 vs 37) — sample too small to trust"
+  },
+  {
+    "name": "allocation-threshold-020-45m-reversion-2h-horizons",
+    "content_hash": "f07017df07419741c73e0d728d0983094aad72ad9113ffaad0aa5701feeefad7",
+    "tried_at": "2026-12-31T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": 40.313773122693874,
+    "report_path": "experiments/reports/2026-12-31.md",
+    "note": "Pro: Sharpe ratio improved 40.3% (2.558 -> 3.590); Pro: max drawdown did not worsen (3.73% -> 3.37%); Con: trade count collapsed to 3% of baseline (1 vs 37) — sample too small to trust"
+  },
+  {
+    "name": "rebalance-spacing-90m-reversion-2h-horizons",
+    "content_hash": "19d4cef9287772810b8c1e692c73deb4f99b2d176709f5fa4ee9a9cbc6923dc0",
+    "tried_at": "2026-12-31T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": 21.259996583534537,
+    "report_path": "experiments/reports/2026-12-31.md",
+    "note": "Pro: Sharpe ratio improved 21.3% (2.558 -> 3.102); Pro: max drawdown did not worsen (3.73% -> 3.37%); Con: trade count collapsed to 30% of baseline (11 vs 37) — sample too small to trust"
   }
 ]

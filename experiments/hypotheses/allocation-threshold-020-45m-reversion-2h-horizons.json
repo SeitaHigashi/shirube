@@ -1,0 +1,26 @@
+{
+  "name": "allocation-threshold-020-45m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "Selected from 16 variants screened on two pre-holdout train windows only (2026-08-10..2026-09-09 bull, 2026-12-01..2026-12-17 bear). Cost-side, as the warning rule requires (40 consecutive recorded runs behind the static mix at 500k). A 20% no-trade band gave the best 500k Sharpe of all 16 variants in both train windows: 0.95 -> 4.85 and -6.35 -> -3.74, with trades 268 -> 38 and 78 -> 10. At 50k the 0.001 BTC lot floor is a comparable constraint (inert in Aug-Sep, 24 -> 10 trades in December), so an identical 50k result would mean the floor binds, not that the idea failed.",
+  "trading_config": {
+    "allocation_threshold": 0.2,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 2700
+  }
+}

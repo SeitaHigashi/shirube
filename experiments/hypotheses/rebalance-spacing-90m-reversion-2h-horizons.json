@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-90m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "Selected from 16 variants screened on two pre-holdout train windows only (2026-08-10..2026-09-09 bull, 2026-12-01..2026-12-17 bear). Cost-side, as the warning rule requires. Next dose on the merged 45m spacing: at 500k Sharpe rose 0.95 -> 2.87 and -6.35 -> -5.84, with trades 268 -> 161 and 78 -> 58. It was better than 60m in both windows at 500k and better than 120m in December.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 5400
+  }
+}

@@ -1617,5 +1617,32 @@
     "sharpe_improvement_pct": 21.259996583534537,
     "report_path": "experiments/reports/2026-12-31.md",
     "note": "Pro: Sharpe ratio improved 21.3% (2.558 -> 3.102); Pro: max drawdown did not worsen (3.73% -> 3.37%); Con: trade count collapsed to 30% of baseline (11 vs 37) — sample too small to trust"
+  },
+  {
+    "name": "rebalance-spacing-240m-reversion-2h-horizons",
+    "content_hash": "e90916b1ac5157e7dfbe31c015a7f0f02aa1e69773e70b6063f345cfb2e8d727",
+    "tried_at": "2027-01-01T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": 0.0,
+    "report_path": "experiments/reports/2027-01-01.md",
+    "note": "INERT AT 50k (1 trade each, economically identical to baseline), so this is not evidence against the idea. 500k: 79 -> 19 trades, Sharpe 2.04 -> 3.95. Con: Sharpe ratio improvement 0.0% is below the 10% threshold; Pro: max drawdown did not worsen (3.15% -> 3.15%); Pro: trade count is 100% of baseline (1 vs 1), sample size acceptable"
+  },
+  {
+    "name": "slow-sma1000-cross-only-240m",
+    "content_hash": "698598b820e4ceee18c517ba363ecdea67f1667d6906c2c9a0972c9aea4aee61",
+    "tried_at": "2027-01-01T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": -120.5112951666093,
+    "report_path": "experiments/reports/2027-01-01.md",
+    "note": "Con: Sharpe ratio improvement -120.5% is below the 10% threshold; Con: max drawdown worsened by 2.73pp (3.17% -> 5.90%); Pro: trade count is 3800% of baseline (38 vs 1), sample size acceptable"
+  },
+  {
+    "name": "slow-sma1000-reversion-blend-240m",
+    "content_hash": "5ea7bca3602be50f292f5042ff6e90964246822d02daad5154c78ac4fa30cc6a",
+    "tried_at": "2027-01-01T19:00:00Z",
+    "verdict": "rejected",
+    "sharpe_improvement_pct": -46.57037692418975,
+    "report_path": "experiments/reports/2027-01-01.md",
+    "note": "Con: Sharpe ratio improvement -46.6% is below the 10% threshold; Con: max drawdown worsened by 0.72pp (3.17% -> 3.88%); Pro: trade count is 2200% of baseline (22 vs 1), sample size acceptable"
   }
 ]

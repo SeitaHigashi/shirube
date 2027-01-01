@@ -1,0 +1,26 @@
+{
+  "name": "rebalance-spacing-240m-reversion-2h-horizons",
+  "kind": "parameter",
+  "rationale": "Cost-side, as the warning rule requires. Train windows only (2026-08-10..08-25 bull, 08-25..09-09 choppy, 2026-12-02..12-18 bear), coordinator Python replica at 500,000 JPY; the holdout was never loaded. Spacing 45m -> 240m cut trades 120/143/93 -> 37/29/20 and moved costed excess vs the static mix from -5.78/-3.86/-3.97 pp to -2.70/-1.21/+0.57 pp: better in all three. Zero-cost excess stays mixed (-1.20/-0.26/+1.23 pp), so this tests cost, not signal. It is the next dose after 90m, which was rejected on 2026-12-31 on trade count alone.",
+  "trading_config": {
+    "allocation_threshold": 0.1,
+    "circuit_breaker_enabled": true,
+    "max_daily_drawdown": 0.05,
+    "sma_period": 200,
+    "ema_period": 100,
+    "rsi_period": 84,
+    "macd_fast": 104,
+    "macd_slow": 208,
+    "macd_signal": 36,
+    "bollinger_period": 120,
+    "bollinger_std": 2.1,
+    "ta_weight": 0.7,
+    "sentiment_weight": 0.3,
+    "zone": {
+      "range_max": 1.0,
+      "hold_jpy_below": 0.1,
+      "hold_btc_above": 0.9
+    },
+    "rebalance_interval_secs": 14400
+  }
+}

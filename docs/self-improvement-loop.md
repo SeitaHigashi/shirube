@@ -606,7 +606,7 @@ empty result set — still write a report noting that.
 from the repository's default branch (`main` here), *not* from whatever
 branch the coordinator session currently has checked out. Since
 `src/backtest/`, `src/cli.rs`, and `experiments/` only exist on `dev`,
-every worktree agent's prompt **must** explicitly tell it to rebase onto
+every worktree agent's prompt **must** explicitly tell it to check out
 `dev` before doing anything else, or `shirube backtest-variant` won't
 exist yet and the agent will silently fall through into normal server
 startup (which opens a real WebSocket connection and starts placing mock
@@ -619,13 +619,15 @@ launch one `Agent` call with `isolation: "worktree"`, all in a single
 message so they run in parallel. Each agent's prompt should say, in
 substance:
 
-> 0. `git fetch origin && git rebase origin/dev`. Resolve any conflicts,
-> preferring `dev`'s current structure over anything you might otherwise
-> assume from `main` (`dev` may have refactored the signal/trading
-> architecture since this doc was written — adapt to whatever
-> `IndicatorPoint`/`compute_indicators()`/`SignalEngine` actually look
-> like on `dev`, not what's described here). Run `cargo build` to confirm
-> the rebase compiles before continuing.
+> 0. `git fetch origin && git checkout -B experiment/<name> origin/dev`,
+> then confirm `git status` is clean and `git rev-parse HEAD` equals
+> `git rev-parse origin/dev`. Do **not** `git rebase origin/dev`: the
+> worktree starts from `main`, whose history has diverged, so the rebase
+> stops on conflicts, and `HEAD` already prints `dev`'s SHA while it is
+> stopped. The code may have been refactored since this doc was written:
+> adapt to whatever `IndicatorPoint`/`compute_indicators()`/`SignalEngine`
+> actually look like on `dev`, not what's described here. Run
+> `cargo build` to confirm the checkout compiles before continuing.
 > 1. Read `experiments/hypotheses/<name>.json`. If `kind` is `"algorithm"`,
 > implement `code_change_summary` exactly, respecting every item in
 > `constraints`. If the change touches `TradingEngine::compute_btc_target`'s

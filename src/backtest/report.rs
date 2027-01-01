@@ -18,6 +18,7 @@ pub fn format_report(report: &BacktestReport) -> String {
          CB Trips     : {}\n\
          Rejected     : {}\n\
          Below Min Lot: {}\n\
+         Exch. Refused: {}\n\
          Total Fees   : {:.2} JPY\n\
          Traded Volume: {:.2} JPY\n\
          Effective Fee: {:.4}%\n\
@@ -37,6 +38,7 @@ pub fn format_report(report: &BacktestReport) -> String {
         report.circuit_breaker_trips,
         report.orders_rejected,
         report.orders_below_min,
+        report.orders_failed,
         report.total_fees_jpy,
         report.traded_volume_jpy,
         report.effective_fee_pct * 100.0,
@@ -172,6 +174,7 @@ pub(crate) fn compute_report(
         circuit_breaker_trips: risk_events.circuit_breaker_trips,
         orders_rejected: risk_events.orders_rejected,
         orders_below_min: risk_events.orders_below_min,
+        orders_failed: risk_events.orders_failed,
         total_fees_jpy,
         traded_volume_jpy,
         effective_fee_pct,
@@ -495,6 +498,7 @@ mod tests {
             circuit_breaker_trips: 2,
             orders_rejected: 7,
             orders_below_min: 13,
+            orders_failed: 0,
             total_fees_jpy: 1_234.5,
             traded_volume_jpy: 987_654.0,
             effective_fee_pct: 0.00125,
@@ -570,6 +574,7 @@ mod tests {
             circuit_breaker_trips: 0,
             orders_rejected: 0,
             orders_below_min: 0,
+            orders_failed: 0,
             total_fees_jpy: 0.0,
             traded_volume_jpy: 0.0,
             effective_fee_pct: 0.0,
@@ -828,6 +833,7 @@ mod tests {
         assert_eq!(report.sharpe_minus_static_mix, 0.0);
         // Likewise for the lot-size counter added by this change.
         assert_eq!(report.orders_below_min, 0);
+        assert_eq!(report.orders_failed, 0);
     }
 
     /// `hold_return_pct` on a strictly monotonically rising price series

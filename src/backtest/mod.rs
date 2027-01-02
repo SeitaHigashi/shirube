@@ -91,6 +91,14 @@ pub struct BacktestReport {
     /// rebalance its configured threshold asked for.
     #[serde(default)]
     pub orders_below_min: u32,
+    /// How many orders passed the risk manager but were refused by the
+    /// (mock) exchange, e.g. for insufficient JPY. Absent from `total_trades`.
+    ///
+    /// NOTE: orders are sized at the mid but buys fill at the ask plus fee, so
+    /// a target near 100% BTC can fail on every rebalance. Without this count
+    /// such a run is indistinguishable from one that chose not to trade.
+    #[serde(default)]
+    pub orders_failed: u32,
     /// Sum of every filled trade's fee (JPY), i.e. total trading costs paid
     /// over the run.
     ///
@@ -221,6 +229,8 @@ pub struct RiskEventCounts {
     /// the requested size fell below the exchange lot size. See
     /// `BacktestReport::orders_below_min` for why this is counted.
     pub orders_below_min: u32,
+    /// Orders the exchange refused. See `BacktestReport::orders_failed`.
+    pub orders_failed: u32,
 }
 
 /// Result of comparing a candidate variant's report against a baseline

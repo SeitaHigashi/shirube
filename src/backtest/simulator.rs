@@ -274,7 +274,11 @@ impl Simulator {
                             if let Some(req) = order_req {
                                 match risk_manager.evaluate(req) {
                                     RiskDecision::Allow(r) => {
-                                        let _ = exchange.send_order(&r).await;
+                                        // Counting only: the next eligible
+                                        // candle re-evaluates the delta.
+                                        if exchange.send_order(&r).await.is_err() {
+                                            risk_events.orders_failed += 1;
+                                        }
                                     }
                                     // Both refusal arms mean the order never
                                     // reached the exchange, so it is absent from
@@ -823,6 +827,41 @@ mod tests {
             (dear.total_return_pct - cheap.total_return_pct).abs() > 1e-9,
             "slippage made no difference at all to the result"
         );
+    }
+
+    /// Orders the exchange refuses must be counted, not silently dropped.
+    /// A 100% BTC target is sized at the mid but filled at the ask, so at 1%
+    /// slippage every buy exceeds the JPY balance and the run never trades.
+    #[tokio::test]
+    async fn exchange_refusals_are_counted_as_failed_orders() {
+        let run = |slippage_pct: f64| async move {
+            let db = crate::storage::db::Database::open_in_memory().await.unwrap();
+            let config = BacktestConfig {
+                product_code: "BTC_JPY".into(),
+                from: Utc::now(),
+                to: Utc::now(),
+                resolution_secs: 60,
+                slippage_pct,
+                fee_pct: Some(0.0),
+                initial_jpy: dec!(1_000_000),
+                warmup_candles: 0,
+            };
+            let mut cfg = TradingConfig::default();
+            cfg.sma_period = 2;
+            // Any composite above 0.02 maps to a 100% BTC target.
+            cfg.zone.hold_jpy_below = 0.01;
+            cfg.zone.hold_btc_above = 0.02;
+            let candles = make_series(&[dec!(10_000_000); 10], Utc::now());
+            Simulator::new(config, db).run(candles, cfg).await.unwrap()
+        };
+
+        let refused = run(0.01).await;
+        assert_eq!(refused.total_trades, 0);
+        assert!(refused.orders_failed > 0);
+
+        let filled = run(0.0).await;
+        assert_eq!(filled.total_trades, 1);
+        assert_eq!(filled.orders_failed, 0);
     }
 
     /// Drive a short oscillating series through the simulator at one
